@@ -1,0 +1,410 @@
+/* ============================================================
+   style.css — Login · Logout · Dashboard
+   Font  : Sora (headings) + Inter (body)
+   Theme : Deep slate  ·  Cyan accent  ·  Indigo secondary
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500&display=swap');
+
+/* ── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── CSS Variables ────────────────────────────────────────── */
+:root {
+  --bg:           #0d1117;
+  --surface:      #161b27;
+  --surface-2:    #0d1117;
+  --border:       #1e2a3a;
+  --border-hover: #2a3f57;
+  --cyan:         #22d3ee;
+  --cyan-hover:   #67e8f9;
+  --indigo:       #818cf8;
+  --text:         #f0f6ff;
+  --text-muted:   #4b6077;
+  --text-body:    #cdd9e5;
+  --error:        #ef4444;
+  --error-text:   #f87171;
+  --success:      #22d3ee;
+  --radius-sm:    8px;
+  --radius-md:    10px;
+  --radius-lg:    18px;
+  --transition:   0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html, body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(34, 211, 238, 0.025) 40px,
+      rgba(34, 211, 238, 0.025) 41px
+    );
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* ── Shared Card (.container) ─────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem 2rem;
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.06),
+    0 32px 64px rgba(0, 0, 0, 0.55);
+  animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* Top accent bar (shows on every page) */
+.container::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--cyan), var(--indigo));
+  border-radius: 2px;
+  margin: 0 auto 1.75rem;
+}
+
+/* ── Headings ─────────────────────────────────────────────── */
+.container h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.75rem;
+}
+
+/* ── Inputs (login) ───────────────────────────────────────── */
+.container input[type="text"],
+.container input[type="password"],
+.container input[type="email"] {
+  display: block;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  margin-bottom: 0.85rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-body);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -webkit-appearance: none;
+}
+
+.container input[type="text"]::placeholder,
+.container input[type="password"]::placeholder,
+.container input[type="email"]::placeholder {
+  color: var(--text-muted);
+}
+
+.container input[type="text"]:focus,
+.container input[type="password"]:focus,
+.container input[type="email"]:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+/* ── Checkbox row ─────────────────────────────────────────── */
+.container label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 1.2rem;
+  user-select: none;
+}
+
+.container input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.container input[type="checkbox"]:checked {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.container input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 5px;
+  height: 8px;
+  border: 2px solid var(--bg);
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* hide stray <br> tags */
+.container form br {
+  display: none;
+}
+
+/* ── Submit Button ────────────────────────────────────────── */
+.container input[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  background: var(--cyan);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--bg);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+}
+
+.container input[type="submit"]:hover {
+  background: var(--cyan-hover);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.28);
+  transform: translateY(-1px);
+}
+
+.container input[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── <button> tags (dashboard logout, home) ───────────────── */
+.container button {
+  display: inline-block;
+  padding: 0.72rem 1.75rem;
+  background: var(--cyan);
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--bg);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s, box-shadow var(--transition);
+}
+
+.container button:hover {
+  background: var(--cyan-hover);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+  transform: translateY(-1px);
+}
+
+.container button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ── Links ────────────────────────────────────────────────── */
+.container a {
+  display: block;
+  text-align: center;
+  margin-top: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.container a:hover {
+  color: var(--cyan);
+}
+
+/* ── Error message ────────────────────────────────────────── */
+.container .error,
+.container p.error {
+  margin-top: 1rem;
+  padding: 0.6rem 0.9rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  border-left: 3px solid var(--error);
+  border-radius: var(--radius-sm);
+  color: var(--error-text);
+  font-size: 0.83rem;
+  text-align: left;
+  animation: shake 0.3s ease;
+}
+
+.container p.error:empty {
+  display: none;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  30%       { transform: translateX(-6px); }
+  70%       { transform: translateX(6px); }
+}
+
+/* ============================================================
+   DASHBOARD PAGE
+   ============================================================ */
+
+/* Wider card for dashboard */
+body:has(.dashboard) .container,
+.container.dashboard {
+  max-width: 520px;
+}
+
+/* Welcome heading on dashboard (has emoji) */
+.container .dashboard-welcome {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+
+/* Cookie "welcome back" notice */
+.container .cookie-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  color: #7dd3e8;
+  margin-bottom: 1rem;
+}
+
+/* Private content description */
+.container .dashboard-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.9rem 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Logout button on dashboard — outlined danger style */
+.container .btn-logout {
+  display: block;
+  width: 100%;
+  padding: 0.78rem;
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: var(--error-text);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--transition), border-color var(--transition), transform 0.15s;
+}
+
+.container .btn-logout:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+  transform: translateY(-1px);
+  margin-top: 0;
+}
+
+/* ============================================================
+   LOGOUT PAGE
+   ============================================================ */
+
+.container .logout-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  border-radius: 50%;
+  margin: 0 auto 1.4rem;
+  font-size: 1.5rem;
+}
+
+.container .logout-msg {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   UTILITY — paragraph text fallback
+   (targets raw <p> tags on dashboard/logout without classes)
+   ============================================================ */
+.container > p:not(.error) {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.75rem 1rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .container {
+    padding: 2rem 1.25rem 1.5rem;
+    border-radius: 14px;
+  }
+}
